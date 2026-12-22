@@ -30,39 +30,47 @@ def format_price(amount):
 
 def unit_price(base, qty, member=False):
     if qty >= 50:
-        discount = 0.20
+        price = base * 0.80
     elif qty >= 10:
-        discount = 0.10
+        price = base * 0.90
     else:
-        discount = 0
-
-    price = base * (1 - discount)
+        price = base
 
     if member:
         price = price * 0.95
 
     return round(price, 2)
 
+    return round(price, 2)
+
 
 def shipping_fee(weight_kg, express=False):
-    weight_kg = max(weight_kg, 0.1)
-
-    extra_kg = math.ceil(max(weight_kg -1, 0))
+     extra_kg = math.ceil(weight_kg - 1)
     fee = 80 + (extra_kg * 25)
 
-    fee = min(fee, 300)
+    if fee > 300:
+        fee = 300
 
     if express:
         fee = fee * 2
 
-    return fee 
+    return fee
 
 def make_sku(name, category, number):
-    category_code = category.strip()[:3].upper()
+   category_code = category.strip()[:3].upper()
 
-    name_code = "".join (
-        word[0].upper() for word in name.split()
-    )
+    words = name.strip().split()
+    name_code = ""
 
-    return f"{category_code}--{name_code}--{number:03d}"
+    for word in words:
+        name_code += word[0].upper()
+
+    return f"{category_code}-{name_code}-{number:03d}"
+
+
+if __name__ == "__main__":
+    print(format_price(1250.5))
+    print(unit_price(100, 10, member=True))
+    print(shipping_fee(3))
+    print(make_sku("wireless mouse", "Computer Accessories", 7))
     
